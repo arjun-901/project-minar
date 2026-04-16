@@ -8,10 +8,7 @@ export default function Dashboard() {
         <div>
           <p className="eyebrow">Customer Dashboard</p>
           <h1>Templates and information form</h1>
-          <p className="hero-copy">
-            Yahan sirf customer ke liye clean flow rakha gaya hai: template choose kijiye aur neeche
-            information fill karke order submit kijiye.
-          </p>
+    
         </div>
 
         <div className="dashboard-actions-links">
