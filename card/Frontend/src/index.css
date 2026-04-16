@@ -74,7 +74,11 @@ textarea {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 1.5rem;
+  padding: 6.5rem 1.5rem 1.5rem;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(180, 138, 87, 0.18), transparent 22%),
+    radial-gradient(circle at 85% 20%, rgba(131, 98, 58, 0.12), transparent 18%),
+    linear-gradient(135deg, #f8f2e8 0%, #f4ebdd 48%, #efe5d4 100%);
 }
 
 .auth-card,
@@ -90,6 +94,57 @@ textarea {
 .auth-card {
   width: min(540px, 100%);
   padding: 2rem;
+}
+
+.auth-card--premium {
+  width: min(560px, 100%);
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 34px;
+  background:
+    linear-gradient(135deg, rgba(255, 251, 244, 0.94), rgba(250, 241, 226, 0.88));
+}
+
+.auth-card__form-side {
+  padding: 2.2rem;
+}
+
+.auth-card__form-side {
+  display: grid;
+  align-content: center;
+  gap: 1.35rem;
+}
+
+.auth-form__intro h2 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  color: #2b241b;
+}
+
+.auth-form {
+  gap: 1rem;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 0.4rem;
+  color: #5d4f3a;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.auth-form input {
+  min-height: 54px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(131, 98, 58, 0.12);
+}
+
+.auth-submit-button {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 0.25rem;
 }
 
 .auth-form,
@@ -281,6 +336,10 @@ h2 {
 .env-note,
 .total-chip {
   padding: 0.85rem 1rem;
+}
+
+.env-note code {
+  overflow-wrap: anywhere;
 }
 
 .stat-card,
@@ -728,6 +787,92 @@ td textarea {
 .admin-table-actions {
   display: flex;
   gap: 0.45rem;
+}
+
+.admin-order-details {
+  margin-top: 1rem;
+}
+
+.admin-order-details__panel {
+  padding: 1rem;
+}
+
+.admin-order-details__header {
+  grid-template-columns: 1fr auto;
+  align-items: start;
+}
+
+.admin-order-details__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.admin-detail-group {
+  padding: 1rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.admin-detail-group--full {
+  grid-column: 1 / -1;
+}
+
+.admin-detail-group h3 {
+  margin: 0 0 0.8rem;
+  color: #f8fafc;
+}
+
+.admin-detail-group p {
+  margin: 0 0 0.55rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #cbd5e1;
+}
+
+.admin-detail-group p span {
+  color: #94a3b8;
+}
+
+.admin-detail-group p strong {
+  color: #f8fafc;
+  text-align: right;
+}
+
+.history-card__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+}
+
+.history-card__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1rem;
+  margin-top: 0.8rem;
+}
+
+.history-status-chip {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(234, 88, 12, 0.12);
+  color: #9a3412;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.history-card__notes {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.history-card__notes strong {
+  display: block;
+  margin-bottom: 0.35rem;
 }
 
 .dashboard-actions-bar h1 {
@@ -1433,6 +1578,10 @@ td textarea {
     grid-template-columns: 1fr;
   }
 
+  .admin-order-details__grid {
+    grid-template-columns: 1fr;
+  }
+
   .admin-orders-panel {
     grid-column: auto;
     grid-row: auto;
@@ -1479,6 +1628,10 @@ td textarea {
     width: min(100% - 1rem, 1200px);
   }
 
+  .auth-shell {
+    padding: 5.9rem 1rem 1rem;
+  }
+
   .dashboard-page {
     padding-top: 6.4rem;
   }
@@ -1487,7 +1640,15 @@ td textarea {
     padding: 1rem 0.75rem 1.25rem;
   }
 
+  .auth-card__form-side {
+    padding: 1.35rem;
+  }
+
   .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-card__grid {
     grid-template-columns: 1fr;
   }
 

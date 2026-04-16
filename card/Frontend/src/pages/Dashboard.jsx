@@ -4,7 +4,7 @@ import OrderForm from "./Customer/OrderForm";
 export default function Dashboard() {
   return (
     <main className="page-shell dashboard-page ">
-      <section className="dashboard-actions-bar mt-20 mb-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <section className="dashboard-actions-bar sm:mt-20 mt-0 mb-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
           <p className="eyebrow">Customer Dashboard</p>
           <h1>Templates and information form</h1>

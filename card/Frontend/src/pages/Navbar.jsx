@@ -41,7 +41,14 @@ const Navbar = () => {
 
           {/* LOGO */}
           <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-pink-500 to-purple-600" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/75 shadow-sm">
+              <div className="grid grid-cols-2 gap-1">
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+                <span className="h-2.5 w-2.5 rounded-sm bg-slate-800" />
+                <span className="h-2.5 w-2.5 rounded-sm bg-slate-800" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+              </div>
+            </div>
             <span className="font-semibold text-black">CardCraft</span>
           </div>
 
@@ -80,13 +87,24 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* MOBILE MENU ICON */}
-          <button
-            onClick={() => setOpen(!open)}
-            className="md:hidden text-gray-900"
-          >
-            ☰
-          </button>
+          {/* MOBILE ACTIONS */}
+          <div className="md:hidden flex items-center gap-2">
+            <Link
+              to={authUser ? dashboardPath : "/login"}
+              className="px-3 py-1.5 rounded-full text-xs font-semibold text-white
+              bg-gradient-to-r from-amber-500 to-orange-500"
+            >
+              {authUser ? "Dashboard" : "Login"}
+            </Link>
+
+            <button
+              onClick={() => setOpen(!open)}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/65 text-gray-900"
+              aria-label="Open menu"
+            >
+              ☰
+            </button>
+          </div>
         </div>
 
         {/* MOBILE MENU */}

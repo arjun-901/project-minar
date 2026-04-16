@@ -37,6 +37,7 @@ export default function AdminDashboard() {
   const [cardSearch, setCardSearch] = useState("");
   const [savingId, setSavingId] = useState("");
   const [deletingCardId, setDeletingCardId] = useState("");
+  const [selectedOrder, setSelectedOrder] = useState(null);
 
   const loadDashboard = async () => {
     try {
@@ -82,6 +83,19 @@ export default function AdminDashboard() {
       [card.name, card.category].filter(Boolean).some((value) => value.toLowerCase().includes(query))
     );
   }, [cards, cardSearch]);
+
+  const paymentSummary = (order) => {
+    const advance = Number(order.advancePayment || 0);
+    if (advance >= Number(order.total || 0) && advance > 0) {
+      return "Paid";
+    }
+
+    if (advance > 0) {
+      return "Part paid";
+    }
+
+    return "Pending";
+  };
 
   const pendingDesigns = useMemo(
     () =>
@@ -463,6 +477,14 @@ export default function AdminDashboard() {
                           <button
                             className="admin-icon-button"
                             type="button"
+                            onClick={() => setSelectedOrder(order)}
+                            title="See details"
+                          >
+                            👁
+                          </button>
+                          <button
+                            className="admin-icon-button"
+                            type="button"
                             onClick={() => handleStatusSave(order)}
                             disabled={savingId === order._id}
                           >
@@ -491,6 +513,81 @@ export default function AdminDashboard() {
             </div>
           </div>
         </div>
+
+        {selectedOrder && (
+          <div className="admin-order-details">
+            <div className="admin-panel admin-order-details__panel">
+              <div className="admin-panel__header admin-order-details__header">
+                <div>
+                  <h2>Order Details</h2>
+                  <p>Customer ke saare filled details yahan visible hain.</p>
+                </div>
+                <button
+                  className="admin-icon-button"
+                  type="button"
+                  onClick={() => setSelectedOrder(null)}
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="admin-order-details__grid">
+                <div className="admin-detail-group">
+                  <h3>Order Summary</h3>
+                  <p><span>Order ID</span><strong>#{String(selectedOrder._id || "").slice(-6).toUpperCase()}</strong></p>
+                  <p><span>Card</span><strong>{selectedOrder.cardName || "-"}</strong></p>
+                  <p><span>Category</span><strong>{selectedOrder.category || "-"}</strong></p>
+                  <p><span>Quantity</span><strong>{selectedOrder.quantity || 0}</strong></p>
+                  <p><span>Total</span><strong>₹{Number(selectedOrder.total || 0).toLocaleString("en-IN")}</strong></p>
+                  <p><span>Status</span><strong>{selectedOrder.status || "-"}</strong></p>
+                  <p><span>Payment</span><strong>{paymentSummary(selectedOrder)}</strong></p>
+                  <p><span>Advance</span><strong>₹{Number(selectedOrder.advancePayment || 0).toLocaleString("en-IN")}</strong></p>
+                  <p><span>Delivery</span><strong>{selectedOrder.deliveryTime || "-"}</strong></p>
+                  <p><span>Event Date</span><strong>{selectedOrder.eventDate || "-"}</strong></p>
+                  <p><span>Venue</span><strong>{selectedOrder.venue || "-"}</strong></p>
+                </div>
+
+                <div className="admin-detail-group">
+                  <h3>Customer Information</h3>
+                  <p><span>Name</span><strong>{selectedOrder.customerName || "-"}</strong></p>
+                  <p><span>Email</span><strong>{selectedOrder.email || "-"}</strong></p>
+                  <p><span>Phone</span><strong>{selectedOrder.mobile || "-"}</strong></p>
+                  <p><span>Address</span><strong>{selectedOrder.address || "-"}</strong></p>
+                  <p><span>Order Side</span><strong>{selectedOrder.orderSide || "-"}</strong></p>
+                </div>
+
+                <div className="admin-detail-group">
+                  <h3>Groom Side</h3>
+                  <p><span>Name</span><strong>{selectedOrder.groom || "-"}</strong></p>
+                  <p><span>Father</span><strong>{selectedOrder.groomFather || "-"}</strong></p>
+                  <p><span>Mother</span><strong>{selectedOrder.groomMother || "-"}</strong></p>
+                  <p><span>Mobile</span><strong>{selectedOrder.groomMobile || "-"}</strong></p>
+                  <p><span>Address</span><strong>{selectedOrder.groomAddress || "-"}</strong></p>
+                </div>
+
+                <div className="admin-detail-group">
+                  <h3>Bride Side</h3>
+                  <p><span>Name</span><strong>{selectedOrder.bride || "-"}</strong></p>
+                  <p><span>Father</span><strong>{selectedOrder.brideFather || "-"}</strong></p>
+                  <p><span>Mother</span><strong>{selectedOrder.brideMother || "-"}</strong></p>
+                  <p><span>Mobile</span><strong>{selectedOrder.brideMobile || "-"}</strong></p>
+                  <p><span>Address</span><strong>{selectedOrder.brideAddress || "-"}</strong></p>
+                </div>
+
+                <div className="admin-detail-group admin-detail-group--full">
+                  <h3>Invitation Content</h3>
+                  <p><span>दर्शनाभिलाषी</span><strong>{selectedOrder.deshnabhilashi || "-"}</strong></p>
+                  <p><span>स्वागताकांक्षी</span><strong>{selectedOrder.parivar || "-"}</strong></p>
+                  <p><span>विनीत</span><strong>{selectedOrder.vinit || "-"}</strong></p>
+                  <p><span>बाल आग्रह</span><strong>{selectedOrder.baalAgrah || "-"}</strong></p>
+                  <p><span>प्रेषक</span><strong>{selectedOrder.preshak || "-"}</strong></p>
+                  <p><span>Sender Mobile</span><strong>{selectedOrder.senderMobile || "-"}</strong></p>
+                  <p><span>Notes</span><strong>{selectedOrder.notes || "-"}</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </section>
     </main>
   );

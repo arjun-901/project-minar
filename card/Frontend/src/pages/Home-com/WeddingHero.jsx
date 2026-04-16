@@ -177,10 +177,51 @@ const collections = [
   { id:"cc4", bg:"linear-gradient(160deg,#1a1a18,#0a0a09)", name:"Conceptual",     r1:"#3a3a38", r2:"#555550", light:false },
 ];
 const products = [
-  { bg:"linear-gradient(135deg,#c41e3a,#8b0000)", icon:"🌹", name:"Flower Wedding Card", price:"₹790"  },
-  { bg:"linear-gradient(135deg,#e8e0d4,#c8bfb0)", icon:"📦", name:"Wedding Box",         price:"₹950"  },
-  { bg:"linear-gradient(135deg,#b8b0a0,#888070)", icon:"🕊️", name:"Linen Suite",          price:"₹950"  },
-  { bg:"linear-gradient(135deg,#d4a8b0,#b88090)", icon:"🌸", name:"Blush Botanica",       price:"₹1,200" },
+  {
+    img: "https://images.unsplash.com/photo-1606800052052-a08af7148866",
+    name: "Royal Wedding Card",
+    price: "₹890"
+  },
+  {
+    img: "https://images.unsplash.com/photo-1598514982841-7f3b8f5d6b24",
+    name: "Premium Wedding Box",
+    price: "₹1200"
+  },
+  {
+    img: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486",
+    name: "Anniversary Invitation",
+    price: "₹650"
+  },
+  {
+    img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da",
+    name: "Mundan Ceremony Card",
+    price: "₹550"
+  },
+  {
+    img: "https://images.unsplash.com/photo-1603565816030-6b389eeb23cb",
+    name: "Engagement Card",
+    price: "₹700"
+  },
+  {
+    img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a",
+    name: "Baby Shower Card",
+    price: "₹600"
+  },
+  {
+    img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d",
+    name: "Birthday Invitation Card",
+    price: "₹500"
+  },
+  {
+    img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed",
+    name: "Traditional Wedding Card",
+    price: "₹1100"
+  },
+  {
+    img: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2",
+    name: "Minimal Invite Card",
+    price: "₹450"
+  }
 ];
 const galItems = [
   { bg:"linear-gradient(135deg,#2a2a28,#1a1a18)", label:"Invitation" },
@@ -263,13 +304,15 @@ export default function App() {
             <div className="hero-card-back"/>
             <div className="hero-card-front">
               <div className="card-names">
-                <em>Naina &amp; Arjun</em>
+                <em>Create Beautiful Invitation Cards
+&amp; For Every Special Occasion</em>
               </div>
               <div className="card-line"/>
               <div className="card-names" style={{fontSize:14,opacity:.7}}>
-                Solemnly United
+                Weddings, Birthdays, Mundan, Anniversary & More
+Design, Customize & Download Instantly
               </div>
-              <div className="card-date">December 14 · 2025 · Jaipur, India</div>
+             
               <div className="card-date" style={{marginTop:8,opacity:.4}}>
                 Together in every beginning
               </div>
@@ -279,79 +322,47 @@ export default function App() {
       </section>
 
       {/* ── COLLECTIONS ── */}
-      <section className="section collections" id="about">
-        <div className="reveal">
-          <div className="section-label">Our Collections</div>
-          <div className="section-title">Curation of Excellence</div>
-          <div className="section-div"/>
-        </div>
-        <div className="collections-grid reveal">
-          {collections.map((c,i) => (
-            <div key={c.id} className="coll-card" style={{animationDelay:`${i*0.1}s`}}>
-              <div className="coll-bg" style={{background:c.bg}}/>
-              {/* mock card visuals */}
-              <div className="coll-mock">
-                <div className="coll-rect" style={{width:62,height:82,background:c.r1,border:`1px solid ${c.r2}`,opacity:.8}}/>
-                <div className="coll-rect" style={{width:48,height:66,background:c.r2,opacity:.6}}/>
-              </div>
-              <div className="coll-overlay"/>
-              <div className="coll-info">
-                <h3 style={c.light ? {color:"#1a1a18"} : {}}>{c.name}</h3>
-                <p>View Gallery</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      
 
       {/* ── PRODUCTS ── */}
       <section className="section products">
-        <div className="reveal products-header">
-          <div>
-            <div className="prod-label">Trending Designs</div>
-            <div className="section-title" style={{textAlign:"left",marginBottom:0}}>Featured Products</div>
-          </div>
-          <div className="prod-nav">
-            <button className="prod-arrow">←</button>
-            <button className="prod-arrow">→</button>
-          </div>
-        </div>
-        <div className="products-grid reveal">
-          {products.map((p,i) => (
-            <div key={i} className="prod-card">
-              <div className="prod-img">
-                <div className="prod-img-bg" style={{background:p.bg}}/>
-                <div className="prod-img-icon">{p.icon}</div>
-              </div>
-              <div className="prod-info">
-                <h4>{p.name}</h4>
-                <div className="price">{p.price}</div>
-                <button className="atc"><span>+ Add To Cart</span></button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+  <div className="reveal products-header">
+    <div>
+      <div className="prod-label">Trending Designs</div>
+      <div className="section-title" style={{textAlign:"left",marginBottom:0}}>
+        Featured Products
+      </div>
+    </div>
+    <div className="prod-nav">
+      <button className="prod-arrow">←</button>
+      <button className="prod-arrow">→</button>
+    </div>
+  </div>
 
+  <div className="products-grid reveal">
+    {products.map((p, i) => (
+      <div key={i} className="prod-card">
+        
+        {/* IMAGE */}
+        <div className="prod-img">
+          <img src={p.img} alt={p.name} />
+        </div>
+
+        {/* INFO */}
+        <div className="prod-info">
+          <h4>{p.name}</h4>
+          <div className="price">{p.price}</div>
+          <button className="atc">
+            <span>+ Add To Cart</span>
+          </button>
+        </div>
+
+      </div>
+    ))}
+  </div>
+</section>
       {/* ── GALLERY ── */}
-      <section className="gallery">
-        <div className="reveal" style={{marginBottom:0}}>
-          <div className="section-label">Visual Stories</div>
-          <div className="section-title">Gallery of Invitations</div>
-          <div className="section-div" style={{marginBottom:48}}/>
-        </div>
-        <div className="gallery-grid reveal">
-          {galItems.map((g,i) => (
-            <div key={i} className="gal-item">
-              <div className="gal-img" style={{background:g.bg}}/>
-              <div className="gal-overlay">
-                <div className="gal-plus">+</div>
-              </div>
-              <div className="gal-label">{g.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
+      
 
       {/* ── TESTIMONIAL ── */}
       <section className="testi" id="contact">
